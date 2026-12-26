@@ -135,7 +135,7 @@ h1{font-size:2.875rem}
 #hero{position:relative;background:radial-gradient(ellipse 70% 100% at 100% 0,var(--hero-glow),transparent)}
 .orn{position:absolute;width:360px;right:-150px;top:-60px;opacity:.55;pointer-events:none}
 #hero{overflow:clip;margin-inline:calc(50% - 50cqw);padding-inline:calc(50cqw - 50%)}   /* 배경은 화면 끝까지 */
-.hero{position:relative;text-align:left;padding-top:52px}
+.hero{position:relative;text-align:left;padding-top:52px;padding-bottom:var(--sp-2)}
 .hero .app-icon{margin-left:0}
 .eyebrow{color:var(--gold);font-size:var(--fs-s);font-weight:700;letter-spacing:.14em;margin-bottom:var(--sp-2)}
 .hero .btn{outline:1px solid var(--accent);outline-offset:3px}
@@ -172,6 +172,34 @@ section.sub > h2::after{display:none}
 .faq-a{padding-left:0;padding-right:0}
 
 #contact .card{outline:1px solid var(--line);outline-offset:-6px;padding:var(--sp-5)}
+
+/* ===== PC 배치: 화면(프레임) 폭 1000px 이상 ===== */
+@container site (min-width:1000px){
+  .topbar-in,.tabs,main{max-width:1120px;padding-left:32px;padding-right:32px}
+  .tabs button{flex:0 0 180px}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-6);align-content:start;align-items:start}
+  main > *{grid-column:1 / -1;min-width:0}
+
+  .hero{grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding-top:56px;padding-bottom:56px}
+  .hero figure{max-width:300px}
+  h1{font-size:4.5rem}
+  .hero .lead{font-size:1.375rem}
+  .hero .btn,.hero .fineprint{max-width:420px}
+  .orn{width:640px;top:50%;right:auto;left:min(50% + 378px, 100% - 182px);transform:translate(-50%,-50%);opacity:.4}
+
+  #notice .stack{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #notice .card{border-width:0 0 0 1px;padding:var(--sp-2) var(--sp-4)}
+  #notice .card:first-child{border-width:0;padding-left:0}
+  #notice .card:last-child{border-width:0 0 0 1px}
+
+  #faq:has(+ #contact){grid-column:1}
+  #faq + #contact{grid-column:2}
+
+  .subtabs{width:420px;justify-self:center}
+  .usage-list li{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:auto 1fr;column-gap:64px}
+  .usage-list li > .step-head,.usage-list li > p{grid-column:1}
+  .usage-list li > figure{grid-column:2;grid-row:1 / span 2;max-width:280px}
+}
 
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
