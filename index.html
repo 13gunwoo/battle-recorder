@@ -72,6 +72,10 @@ h3{font-size:var(--fs-l);line-height:1.45}
 figure{width:100%;max-width:var(--shot-w);margin:0 auto;text-align:center}
 .shot{aspect-ratio:var(--shot-ratio);background:var(--shot);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;padding:var(--sp-4);color:var(--muted);font-size:var(--fs-s);overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover}
+.shot.has-img{aspect-ratio:auto;padding:0;background:none;border:1px solid var(--line)}
+.shot.has-img img{height:auto;display:block}
+.shots{display:flex;gap:var(--sp-3);justify-content:center;align-items:flex-start}
+.shots figure{flex:1 1 0;min-width:0;max-width:var(--shot-w)}
 figcaption{margin-top:var(--sp-2);color:var(--muted);font-size:var(--fs-s)}
 
 /* 히어로 */
@@ -291,13 +295,13 @@ const CONTENT = {
     steps: [
       { title: "기점 사진 등록",
         body: "처음 한 번만 하면 됩니다. 메인 화면의 [녹화 시작 기점 장면 입력]에서는 대전 상대를 찾았다는 팝업이 뜬 화면의 가로 스크린샷을, [녹화 정지 기점 장면 입력]에서는 하단 버튼 3개가 보이는 정산 화면의 가로 스크린샷을 고릅니다. 앱이 사진에서 기준 글자의 위치를 찾아 등록하고, 등록이 끝나면 버튼 글자가 '변경'으로 바뀝니다.",
-        shot: "{{캡처: 기점 장면 입력 버튼}}", caption: "메인 화면의 기점 장면 입력 버튼" },
+        shot: "img/main.webp", caption: "메인 화면. 등록 후에는 버튼 글자가 '변경'으로 바뀝니다" },
       { title: "폴드 기기 설정",
         body: "폴드처럼 화면 모양이 두 가지인 기기는 설정에서 [폴드용]을 켜고, 접은 화면과 편 화면에서 찍은 스크린샷 2장을 한 번에 고릅니다. 앱이 현재 화면 비율에 맞는 사진을 알아서 사용합니다. 감지 도중 화면을 접거나 펴면 감지를 다시 시작해야 합니다.",
-        shot: "{{캡처: 설정의 폴드용 토글}}", caption: "설정 화면의 기본 설정 블록" },
+        shot: "img/settings.webp", caption: "설정 화면. 기본 설정에 폴드용 토글이 있습니다" },
       { title: "감지 시작",
-        body: "[감지 시작]을 누르고 화면 공유 창에서 '한 개의 앱'을 골라 포켓몬 챔피언스를 선택합니다. 설정의 [간편 시작]을 켜면 앱을 열 때 이 화면 공유 창이 바로 뜹니다. 앱 아이콘으로 열면 게임도 함께 실행됩니다. 이후 앱은 백그라운드로 내려가 대전을 기다립니다.",
-        shot: "{{캡처: 화면 공유 창}}", caption: "'한 개의 앱' 선택 화면" },
+        body: "[감지 시작]을 누르고 화면 공유 창에서 '앱 하나 공유'를 고르고 [다음]을 눌러 포켓몬 챔피언스를 선택합니다. 설정의 [간편 시작]을 켜면 앱을 열 때 이 화면 공유 창이 바로 뜹니다. 이후 앱은 백그라운드로 내려가 대전을 기다립니다.",
+        shot: [{ src: "img/share-dialog.webp", caption: "'앱 하나 공유' 선택" }, { src: "img/share-picker.webp", caption: "포켓몬 챔피언스 선택" }] },
       { title: "자동 녹화",
         body: "대전이 시작되면 자동으로 녹화가 시작되고, 정산 화면이 나오면 저장하며 끝납니다. 정산 이후 더 녹화할 시간은 설정의 [정산 감지 후 추가 녹화]에서 고릅니다. 녹화 도중 [현재 녹화 저장·정지]를 누르면 바로 저장할 수 있습니다.",
         shot: "{{캡처: 녹화 중 상태 화면}}", caption: "녹화 중일 때의 상태 카드" },
@@ -310,7 +314,7 @@ const CONTENT = {
     title: "자주 묻는 질문",
     items: [
       { q: "화면 공유 권한은 왜 필요한가요?",
-        a: "대전의 시작과 끝을 알아보고 녹화하려면 게임 화면을 받아야 하기 때문입니다. 화면은 기기 안에서만 처리하며 밖으로 보내지 않습니다. 공유 창에서는 '한 개의 앱'으로 포켓몬 챔피언스만 고르면 됩니다." },
+        a: "대전의 시작과 끝을 알아보고 녹화하려면 게임 화면을 받아야 하기 때문입니다. 화면은 기기 안에서만 처리하며 밖으로 보내지 않습니다. 공유 창에서는 '앱 하나 공유'로 포켓몬 챔피언스만 고르면 됩니다." },
       { q: "녹화 파일은 어디에 저장되나요?",
         a: "갤러리 또는 내 파일 앱의 Movies/Battle Record 폴더에 MP4로 저장됩니다." },
       { q: "기점 사진은 왜 등록해야 하나요?",
@@ -323,6 +327,7 @@ const CONTENT = {
   },
   contact: {
     title: "문의·제보",
+    shot: "img/diag.webp", caption: "[진단] 화면의 [문제 제보 자료 만들기]",
     guide: "오류 제보와 문의는 아래 이메일로 보내 주세요. 앱 오른쪽 위 점 세 개 메뉴의 [진단]에서 [문제 제보 자료 만들기]를 누르면 다운로드 폴더에 zip 파일이 만들어집니다. 이 파일을 첨부하고, 어떤 상황에서 안 됐는지 한두 줄로 적어 주세요.",
     address: "lepogw0113@gmail.com",
     copy: "복사",
@@ -335,8 +340,12 @@ const CONTENT = {
 /* ===== 아래는 화면을 만드는 코드 ===== */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>';
-const shot = (label, caption) => !label ? "" :
-  `<figure><div class="shot">${esc(label)}</div>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`;
+const fig = (x, caption) => /^\{\{/.test(x)
+  ? `<figure><div class="shot">${esc(x)}</div>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`
+  : `<figure><div class="shot has-img"><img src="${esc(x)}" alt="${esc(caption || "앱 화면")}" loading="lazy"></div>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`;
+const shot = (x, caption) => !x ? "" : Array.isArray(x)
+  ? `<div class="shots">${x.map(i => fig(i.src, i.caption)).join("")}</div>`
+  : fig(x, caption);
 const h2 = (id, text) => `<h2 id="h-${id}">${esc(text)}</h2>`;
 const stepHead = (num, title) => `<div class="step-head"><span class="num">${num}</span><h3>${esc(title)}</h3></div>`;
 
@@ -370,7 +379,7 @@ const RENDER = {
     `<li class="step">${stepHead(String(i + 1).padStart(2, "0"), s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}</li>`).join("") + `</ol>`,
   faq: c => h2("faq", c.title) + c.items.map((f, i) =>
     `<div class="card faq-item"><h3 style="font-size:var(--fs-m)"><button type="button" class="faq-q" id="q${i}" aria-expanded="false" aria-controls="a${i}"><span>${esc(f.q)}</span></button></h3><div class="faq-a" id="a${i}" role="region" aria-labelledby="q${i}" hidden>${esc(f.a)}</div></div>`).join(""),
-  contact: c => h2("contact", c.title) + `<div class="card"><p>${esc(c.guide)}</p>
+  contact: c => h2("contact", c.title) + `<div class="card"><p>${esc(c.guide)}</p>${shot(c.shot, c.caption)}
     <div class="address"><code id="addr">${esc(c.address)}</code><button type="button" class="btn" id="copy">${esc(c.copy)}</button></div></div>`,
   rights: c => `<div class="rights small muted"><p>${esc(c.body)}</p></div>`,
 };
