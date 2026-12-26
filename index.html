@@ -74,6 +74,9 @@ figure{width:100%;max-width:var(--shot-w);margin:0 auto;text-align:center}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot.has-img{aspect-ratio:auto;padding:0;background:none;border:1px solid var(--line)}
 .shot.has-img img{height:auto;display:block}
+.contact-body{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-bottom:var(--sp-4)}
+.contact-body figure{max-width:none}
+.contact-body p{margin:0}
 .shots{display:flex;gap:var(--sp-3);justify-content:center;align-items:flex-start}
 .shots figure{flex:1 1 0;min-width:0;max-width:var(--shot-w)}
 figcaption{margin-top:var(--sp-2);color:var(--muted);font-size:var(--fs-s)}
@@ -327,7 +330,7 @@ const CONTENT = {
   },
   contact: {
     title: "문의·제보",
-    shot: "img/diag.webp", caption: "[진단] 화면의 [문제 제보 자료 만들기]",
+    shot: "img/diag-v2.webp", caption: "[진단] 화면의 [문제 제보 자료 만들기]",
     guide: "오류 제보와 문의는 아래 이메일로 보내 주세요. 앱 오른쪽 위 점 세 개 메뉴의 [진단]에서 [문제 제보 자료 만들기]를 누르면 다운로드 폴더에 zip 파일이 만들어집니다. 이 파일을 첨부하고, 어떤 상황에서 안 됐는지 한두 줄로 적어 주세요.",
     address: "lepogw0113@gmail.com",
     copy: "복사",
@@ -379,7 +382,7 @@ const RENDER = {
     `<li class="step">${stepHead(String(i + 1).padStart(2, "0"), s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}</li>`).join("") + `</ol>`,
   faq: c => h2("faq", c.title) + c.items.map((f, i) =>
     `<div class="card faq-item"><h3 style="font-size:var(--fs-m)"><button type="button" class="faq-q" id="q${i}" aria-expanded="false" aria-controls="a${i}"><span>${esc(f.q)}</span></button></h3><div class="faq-a" id="a${i}" role="region" aria-labelledby="q${i}" hidden>${esc(f.a)}</div></div>`).join(""),
-  contact: c => h2("contact", c.title) + `<div class="card"><p>${esc(c.guide)}</p>${shot(c.shot, c.caption)}
+  contact: c => h2("contact", c.title) + `<div class="card"><div class="contact-body">${shot(c.shot, c.caption)}<p>${esc(c.guide)}</p></div>
     <div class="address"><code id="addr">${esc(c.address)}</code><button type="button" class="btn" id="copy">${esc(c.copy)}</button></div></div>`,
   rights: c => `<div class="rights small muted"><p>${esc(c.body)}</p></div>`,
 };
