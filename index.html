@@ -89,6 +89,8 @@ figcaption{margin-top:var(--sp-2);color:var(--muted);font-size:var(--fs-s)}
 .app-icon{width:64px;height:64px;margin:0 auto var(--sp-4);border-radius:var(--radius);background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
 .app-icon::after{content:"";width:28px;height:28px;border-radius:50%;border:5px solid var(--accent)}
 .lead{margin-top:var(--sp-3);font-size:var(--fs-l);color:var(--muted)}
+.lead br{display:none}
+@container site (min-width:440px){.lead br{display:inline}}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:var(--sp-3) var(--sp-5);border:0;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font-weight:700;font-size:var(--fs-l);text-decoration:none}
 .hero .btn{margin-top:var(--sp-5)}
 .hero .fineprint{margin-top:var(--sp-2)}
