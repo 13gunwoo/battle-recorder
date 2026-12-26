@@ -414,7 +414,7 @@ let currentPage = pages[0]?.id;
 
 document.getElementById("topbar").innerHTML =
   `<span class="brand">${esc(CONTENT.appName)}</span><nav aria-label="바로가기">` +
-  (has("hero") ? `<a href="#hero">${esc(CONTENT.nav.download)}</a>` : "") +
+  (has("hero") ? `<a href="${esc(CONTENT.hero.apkUrl || "#hero")}">${esc(CONTENT.nav.download)}</a>` : "") +
   (has("contact") ? `<a href="#contact">${esc(CONTENT.nav.contact)}</a>` : "") + `</nav>`;
 document.getElementById("tabs").innerHTML = pages.map(p =>
   `<button type="button" data-page="${p.id}">${esc(p.label)}</button>`).join("");
