@@ -157,6 +157,19 @@ h1{font-size:2.875rem}
 .hero .btn:focus-visible{outline:3px solid var(--link)}
 .hero .fineprint{text-align:center;margin-top:var(--sp-3)}
 .hero figure .shot{border:10px solid var(--card);outline:1px solid var(--line);border-radius:28px;background:var(--shot)}
+/* 모바일: 제목·설명 오른쪽에 아이콘, 버튼은 아래 전체 폭 */
+@container site (max-width:699px){
+  .hero{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-4);row-gap:0;align-items:center}
+  .hero > div{display:contents}
+  .hero .eyebrow{grid-column:1;grid-row:1}
+  .hero h1{grid-column:1;grid-row:2;font-size:min(2.875rem,11.5cqw)}
+  .hero .lead{grid-column:1;grid-row:3}
+  .hero .hero-icon{grid-column:2;grid-row:1 / 4;padding:0;margin-right:var(--sp-3)}
+  .hero .btn{grid-column:1 / -1;grid-row:4}
+  .hero .fineprint{grid-column:1 / -1;grid-row:5}
+  .hero-icon img{width:96px;height:96px;border-radius:22px}
+  .orn-m{width:200px;opacity:.45}
+}
 
 /* 이중 선 상자 */
 .framed{border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px;position:relative}
