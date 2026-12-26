@@ -311,7 +311,7 @@ const CONTENT = {
         wide: [{ src: "img/start-point.webp", caption: "시작 기점: 대전 상대를 찾았다는 팝업이 뜬 순간" }, { src: "img/end-point.webp", caption: "종료 기점: 하단 버튼 3개가 보이는 순간 (화면 비율은 기종마다 달라요)" }] },
       { title: "감지 시작",
         body: "[감지 시작]을 누르고 화면 공유 창에서 '앱 하나 공유'를 고르고 [다음]을 눌러 포켓몬 챔피언스를 선택합니다. [간편 시작]을 켜 두면 앱을 열 때 이 공유 창이 바로 뜹니다(EX1 참고). 이후 앱은 백그라운드로 내려가 대전을 기다립니다.",
-        shot: [{ src: "img/share-dialog-v2.webp", caption: "'앱 하나 공유' 선택" }, { src: "img/share-picker-v2.webp", caption: "포켓몬 챔피언스 선택" }] },
+        shot: [{ src: "img/share-dialog-v2.webp", ar: 0.853, caption: "'앱 하나 공유' 선택" }, { src: "img/share-picker-v2.webp", ar: 0.902, caption: "포켓몬 챔피언스 선택" }] },
       { title: "자동 녹화",
         body: "대전이 시작되면 자동으로 녹화가 시작되고, 종료 화면이 나오면 저장하며 끝납니다. 종료 이후 더 녹화할 시간은 설정의 [종료 감지 후 추가 녹화]에서 고릅니다. 녹화 도중 [현재 녹화 저장·정지]를 누르면 바로 저장할 수 있습니다.",
         shot: "{{캡처: 녹화 중 상태 화면}}", caption: "녹화 중일 때의 상태 카드" },
@@ -356,11 +356,15 @@ const CONTENT = {
 /* ===== 아래는 화면을 만드는 코드 ===== */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>';
-const fig = (x, caption) => /^\{\{/.test(x)
-  ? `<figure><div class="shot">${esc(x)}</div>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`
-  : `<figure><div class="shot has-img"><img src="${esc(x)}" alt="${esc(caption || "앱 화면")}" loading="lazy"></div>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`;
+const fig = (x, caption, ar) => {
+  const st = ar ? ` style="flex:${ar} 1 0"` : "";
+  const cap = caption ? `<figcaption>${esc(caption)}</figcaption>` : "";
+  return /^\{\{/.test(x)
+    ? `<figure${st}><div class="shot">${esc(x)}</div>${cap}</figure>`
+    : `<figure${st}><div class="shot has-img"><img src="${esc(x)}" alt="${esc(caption || "앱 화면")}" loading="lazy"></div>${cap}</figure>`;
+};
 const shot = (x, caption) => !x ? "" : Array.isArray(x)
-  ? `<div class="shots">${x.map(i => fig(i.src, i.caption)).join("")}</div>`
+  ? `<div class="shots">${x.map(i => fig(i.src, i.caption, i.ar)).join("")}</div>`
   : fig(x, caption);
 const h2 = (id, text) => `<h2 id="h-${id}">${esc(text)}</h2>`;
 const stepHead = (num, title) => `<div class="step-head"><span class="num">${num}</span><h3>${esc(title)}</h3></div>`;
