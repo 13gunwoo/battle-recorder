@@ -173,19 +173,31 @@ section.sub > h2::after{display:none}
 
 #contact .card{outline:1px solid var(--line);outline-offset:-6px;padding:var(--sp-5)}
 
-/* ===== PC 배치: 화면(프레임) 폭 1000px 이상 ===== */
+/* ===== PC 배치: 화면(프레임) 폭 1000px 이상. 크기는 폭에 비례해 자동 조절 ===== */
 @container site (min-width:1000px){
-  .topbar-in,.tabs,main{max-width:1120px;padding-left:32px;padding-right:32px}
-  .tabs button{flex:0 0 180px}
-  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-6);align-content:start;align-items:start}
+  .topbar,main{
+    --page:min(90cqw, 1600px);                      /* 본문 폭: 화면의 90%, 최대 1600px */
+    --fs-s:clamp(.8125rem, .68rem + .21cqw, 1rem);
+    --fs-m:clamp(1rem, .82rem + .29cqw, 1.25rem);
+    --fs-l:clamp(1.125rem, .9rem + .36cqw, 1.4rem);
+    --fs-h2:clamp(1.375rem, 1rem + .6cqw, 1.9rem);
+    --gap-section:clamp(56px, 4cqw, 88px);
+    font-size:var(--fs-m);
+  }
+  .topbar-in,.tabs,main{max-width:var(--page);padding-left:32px;padding-right:32px}
+  .topbar nav a{font-size:var(--fs-m)}
+  .tabs button{flex:0 0 clamp(180px, 13cqw, 240px)}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px, 3cqw, 64px);align-content:start;align-items:start}
   main > *{grid-column:1 / -1;min-width:0}
 
-  .hero{grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding-top:56px;padding-bottom:56px}
-  .hero figure{max-width:300px}
-  h1{font-size:4.5rem}
-  .hero .lead{font-size:1.375rem}
-  .hero .btn,.hero .fineprint{max-width:420px}
-  .orn{width:640px;top:50%;right:auto;left:min(50% + 378px, 100% - 182px);transform:translate(-50%,-50%);opacity:.4}
+  #hero{--phone:clamp(260px, min(20cqw, 36vh), 400px)}
+  .hero{grid-template-columns:minmax(0,1fr) var(--phone);gap:clamp(64px, 5cqw, 112px);padding-top:56px;padding-bottom:56px}
+  .hero figure{max-width:var(--phone)}
+  h1{font-size:clamp(4rem, 2rem + 3cqw, 7rem)}
+  .hero .lead{font-size:clamp(1.375rem, 1rem + .6cqw, 1.9rem)}
+  .hero .btn,.hero .fineprint{max-width:clamp(420px, 30cqw, 560px)}
+  .hero .btn{min-height:clamp(52px, 4cqw, 68px)}
+  .orn{width:calc(var(--phone) * 2.15);top:50%;right:auto;left:calc(50% + var(--page) / 2 - 32px - var(--phone) / 2);transform:translate(-50%,-50%);opacity:.4}
 
   #notice .stack{grid-template-columns:repeat(3,minmax(0,1fr))}
   #notice .card{border-width:0 0 0 1px;padding:var(--sp-2) var(--sp-4)}
@@ -195,10 +207,10 @@ section.sub > h2::after{display:none}
   #faq:has(+ #contact){grid-column:1}
   #faq + #contact{grid-column:2}
 
-  .subtabs{width:420px;justify-self:center}
-  .usage-list li{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:auto 1fr;column-gap:64px}
+  .subtabs{width:clamp(420px, 30cqw, 560px);justify-self:center}
+  .usage-list li{--cap:clamp(240px, min(18cqw, 34vh), 360px);display:grid;grid-template-columns:minmax(0,1fr) var(--cap);grid-template-rows:auto 1fr;column-gap:clamp(64px, 5cqw, 112px)}
   .usage-list li > .step-head,.usage-list li > p{grid-column:1}
-  .usage-list li > figure{grid-column:2;grid-row:1 / span 2;max-width:280px}
+  .usage-list li > figure{grid-column:2;grid-row:1 / span 2;max-width:var(--cap)}
 }
 
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
