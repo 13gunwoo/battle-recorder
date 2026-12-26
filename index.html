@@ -89,9 +89,6 @@ figcaption{margin-top:var(--sp-2);color:var(--muted);font-size:var(--fs-s)}
 .app-icon{width:64px;height:64px;margin:0 auto var(--sp-4);border-radius:var(--radius);background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
 .app-icon::after{content:"";width:28px;height:28px;border-radius:50%;border:5px solid var(--accent)}
 .lead{margin-top:var(--sp-3);font-size:var(--fs-l);color:var(--muted)}
-.lead br{display:none}
-@container site (min-width:440px){.lead br{display:inline}}
-@container site (min-width:700px) and (max-width:720px){.lead br{display:none}}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:var(--sp-3) var(--sp-5);border:0;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font-weight:700;font-size:var(--fs-l);text-decoration:none}
 .hero .btn{margin-top:var(--sp-5)}
 .hero .fineprint{margin-top:var(--sp-2)}
@@ -277,7 +274,7 @@ const CONTENT = {
   nav: { download: "다운로드", contact: "문의" },
   hero: {
     eyebrow: "BATTLE RECORDER",
-    intro: "포켓몬 챔피언스 대전을 자동으로 감지해 녹화해 주는\n안드로이드 앱입니다.",
+    intro: "포켓몬 챔피언스 대전을 자동으로 감지해 녹화해 주는 안드로이드 앱입니다.",
     button: "APK 받기",
     apkUrl: "https://github.com/13gunwoo/battle-recorder/releases/latest/download/BattleRecorder.apk",   // 비어 있으면 "준비 중" 안내. 예: "https://github.com/13gunwoo/battle-recorder/releases/latest/download/파일이름.apk"
     fineprint: "닌텐도·포켓몬 회사와 무관한 개인 팬 프로젝트입니다.",
@@ -389,7 +386,7 @@ const RENDER = {
     <div>
       <p class="eyebrow">${esc(c.eyebrow)}</p>
       <h1 id="h-hero">${esc(CONTENT.appName)}</h1>
-      <p class="lead">${esc(c.intro).replace("\n", "<br>")}</p>
+      <p class="lead">${esc(c.intro)}</p>
       <a class="btn" id="apk" href="${esc(c.apkUrl || "#")}">${esc(c.button)}</a>
       <p class="fineprint small muted">${esc(c.fineprint)}</p>
     </div>
