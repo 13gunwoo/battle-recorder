@@ -77,6 +77,8 @@ figure{width:100%;max-width:var(--shot-w);margin:0 auto;text-align:center}
 .contact-body{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-bottom:var(--sp-4)}
 .contact-body figure{max-width:none}
 .contact-body p{margin:0}
+.shots.wide{flex-direction:column;align-items:center;gap:var(--sp-4);margin-top:var(--sp-4)}
+.shots.wide figure{flex:none;width:100%;max-width:420px}
 .shots{display:flex;gap:var(--sp-3);justify-content:center;align-items:flex-start}
 .shots figure{flex:1 1 0;min-width:0;max-width:var(--shot-w)}
 figcaption{margin-top:var(--sp-2);color:var(--muted);font-size:var(--fs-s)}
@@ -221,6 +223,10 @@ section.sub > h2::after{display:none}
   .usage-list li{--cap:clamp(240px, min(18cqw, 34vh), 360px);display:grid;grid-template-columns:minmax(0,1fr) var(--cap);grid-template-rows:auto 1fr;column-gap:clamp(64px, 5cqw, 112px)}
   .usage-list li > .step-head,.usage-list li > p{grid-column:1}
   .usage-list li > figure{grid-column:2;grid-row:1 / span 2;max-width:var(--cap)}
+  .usage-list li.has-wide{grid-template-rows:auto auto 1fr}
+  .usage-list li.has-wide > figure{grid-row:1 / span 3}
+  .usage-list li > .shots.wide{grid-column:1;grid-row:3;flex-direction:row;align-items:flex-start;margin-top:0}
+  .usage-list li > .shots.wide figure{flex:1 1 0;width:auto;max-width:none}
 }
 
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
@@ -298,7 +304,8 @@ const CONTENT = {
     steps: [
       { title: "기점 사진 등록",
         body: "처음 한 번만 하면 됩니다. 메인 화면의 [녹화 시작 기점 장면 입력]에서는 대전 상대를 찾았다는 팝업이 뜬 화면의 가로 스크린샷을, [녹화 정지 기점 장면 입력]에서는 하단 버튼 3개가 보이는 종료 화면의 가로 스크린샷을 고릅니다. 앱이 사진에서 기준 글자의 위치를 찾아 등록하고, 등록이 끝나면 버튼 글자가 '변경'으로 바뀝니다.",
-        shot: "img/main-v2.webp", caption: "메인 화면. 등록 후에는 버튼 글자가 '변경'으로 바뀝니다" },
+        shot: "img/main-v2.webp", caption: "메인 화면. 등록 후에는 버튼 글자가 '변경'으로 바뀝니다",
+        wide: [{ src: "img/start-point.webp", caption: "시작 기점: 대전 상대를 찾았다는 팝업이 뜬 순간" }, { src: "img/end-point.webp", caption: "종료 기점: 하단 버튼 3개가 보이는 순간 (화면 비율은 기종마다 달라요)" }] },
       { title: "감지 시작",
         body: "[감지 시작]을 누르고 화면 공유 창에서 '앱 하나 공유'를 고르고 [다음]을 눌러 포켓몬 챔피언스를 선택합니다. 설정의 [간편 시작]을 켜면 앱을 열 때 이 화면 공유 창이 바로 뜹니다. 이후 앱은 백그라운드로 내려가 대전을 기다립니다.",
         shot: [{ src: "img/share-dialog-v2.webp", caption: "'앱 하나 공유' 선택" }, { src: "img/share-picker-v2.webp", caption: "포켓몬 챔피언스 선택" }] },
@@ -379,7 +386,7 @@ const RENDER = {
   install: c => h2("install", c.title) + `<ol class="stack install">` + c.steps.map((s, i) =>
     `<li class="card step">${stepHead(i + 1, s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}</li>`).join("") + `</ol>`,
   usage: c => h2("usage", c.title) + `<ol class="stack usage-list">` + c.steps.map((s, i) =>
-    `<li class="step">${stepHead(s.label || String(i + 1).padStart(2, "0"), s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}</li>`).join("") + `</ol>`,
+    `<li class="step${s.wide ? " has-wide" : ""}">${stepHead(s.label || String(i + 1).padStart(2, "0"), s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}${s.wide ? `<div class="shots wide">${s.wide.map(w => fig(w.src, w.caption)).join("")}</div>` : ""}</li>`).join("") + `</ol>`,
   faq: c => h2("faq", c.title) + c.items.map((f, i) =>
     `<div class="card faq-item"><h3 style="font-size:var(--fs-m)"><button type="button" class="faq-q" id="q${i}" aria-expanded="false" aria-controls="a${i}"><span>${esc(f.q)}</span></button></h3><div class="faq-a" id="a${i}" role="region" aria-labelledby="q${i}" hidden>${esc(f.a)}</div></div>`).join(""),
   contact: c => h2("contact", c.title) + `<div class="card"><div class="contact-body">${shot(c.shot, c.caption)}<p>${esc(c.guide)}</p></div>
