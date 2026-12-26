@@ -228,6 +228,7 @@ section.sub > h2::after{display:none}
   .usage-list li.has-multi{--cap:clamp(440px, 36cqw, 640px);column-gap:clamp(40px, 3cqw, 64px)}
   .usage-list li.has-multi > .shots figure{max-width:none}
   .usage-list li.has-wide{grid-template-rows:auto auto 1fr}
+  .usage-list li.only-wide > .shots.wide{grid-column:1 / -1;max-width:none;margin-inline:0;justify-content:flex-start}
   .usage-list li.has-wide > figure{grid-row:1 / span 3}
   .usage-list li > .shots.wide{grid-column:1;grid-row:3;flex-direction:row;align-items:flex-start;margin-top:0}
   .usage-list li > .shots.wide figure{flex:1 1 0;width:auto;max-width:none}
@@ -314,8 +315,8 @@ const CONTENT = {
         body: "[감지 시작]을 누르고 화면 공유 창에서 '앱 하나 공유'를 고르고 [다음]을 눌러 포켓몬 챔피언스를 선택합니다. [간편 시작]을 켜 두면 앱을 열 때 이 공유 창이 바로 뜹니다(EX1 참고). 이후 앱은 백그라운드로 내려가 대전을 기다립니다.",
         shot: [{ src: "img/share-dialog-v2.webp", ar: 0.853, caption: "'앱 하나 공유' 선택" }, { src: "img/share-picker-v2.webp", ar: 0.902, caption: "포켓몬 챔피언스 선택" }] },
       { title: "자동 녹화",
-        body: "대전이 시작되면 자동으로 녹화가 시작되고, 종료 화면이 나오면 저장하며 끝납니다. 종료 이후 더 녹화할 시간은 설정의 [종료 감지 후 추가 녹화]에서 고릅니다. 녹화 도중 [현재 녹화 저장·정지]를 누르면 바로 저장할 수 있습니다.",
-        shot: "{{캡처: 녹화 중 상태 화면}}", caption: "녹화 중일 때의 상태 카드" },
+        body: "대전이 시작되면 자동으로 녹화가 시작되고, 종료 화면이 나오면 저장하며 끝납니다. 종료 이후 더 녹화할 시간은 설정의 [종료 감지 후 추가 녹화]에서 고릅니다. 녹화 도중 [현재 녹화 저장·정지]를 누르거나, 알림의 [녹화 저장·정지]를 눌러도 바로 저장할 수 있습니다.",
+        wide: [{ src: "img/noti-recording.webp", caption: "녹화 중에는 알림에 '녹화 중'이 표시됩니다" }, { src: "img/noti-saved.webp", caption: "저장이 끝나면 감지 중으로 돌아가고 마지막 저장 파일 이름이 보입니다" }] },
       { title: "녹화 파일 확인",
         body: "녹화 파일은 갤러리의 Battle Record 폴더(Movies/Battle Record)에 MP4로 저장됩니다. 해상도·프레임·비트레이트와 게임 소리 녹음 여부는 설정에서 바꿀 수 있고, 변경은 다음 대전부터 적용됩니다.",
         shot: "{{캡처: 갤러리의 녹화 파일}}", caption: "저장된 녹화 파일 예시" },
@@ -397,7 +398,7 @@ const RENDER = {
   install: c => h2("install", c.title) + `<ol class="stack install">` + c.steps.map((s, i) =>
     `<li class="card step">${stepHead(i + 1, s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}</li>`).join("") + `</ol>`,
   usage: c => h2("usage", c.title) + `<ol class="stack usage-list">` + c.steps.map((s, i) =>
-    `<li class="step${s.wide ? " has-wide" : ""}${Array.isArray(s.shot) ? " has-multi" : ""}">${stepHead(s.label || String(i + 1).padStart(2, "0"), s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}${s.wide ? `<div class="shots wide">${s.wide.map(w => fig(w.src, w.caption)).join("")}</div>` : ""}</li>`).join("") + `</ol>`,
+    `<li class="step${s.wide ? " has-wide" : ""}${s.wide && !s.shot ? " only-wide" : ""}${Array.isArray(s.shot) ? " has-multi" : ""}">${stepHead(s.label || String(i + 1).padStart(2, "0"), s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}${s.wide ? `<div class="shots wide">${s.wide.map(w => fig(w.src, w.caption)).join("")}</div>` : ""}</li>`).join("") + `</ol>`,
   faq: c => h2("faq", c.title) + c.items.map((f, i) =>
     `<div class="card faq-item"><h3 style="font-size:var(--fs-m)"><button type="button" class="faq-q" id="q${i}" aria-expanded="false" aria-controls="a${i}"><span>${esc(f.q)}</span></button></h3><div class="faq-a" id="a${i}" role="region" aria-labelledby="q${i}" hidden>${esc(f.a)}</div></div>`).join(""),
   contact: c => h2("contact", c.title) + `<div class="card"><div class="contact-body">${shot(c.shot, c.caption, c.alt)}<p>${esc(c.guide)}</p></div>
