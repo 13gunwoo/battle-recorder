@@ -344,7 +344,7 @@ const CONTENT = {
   },
   contact: {
     title: "문의·제보",
-    shot: "img/diag-v3.webp", caption: "[진단] 화면의 [문제 제보 자료 만들기]",
+    shot: "img/diag-v4.webp", alt: "진단 화면의 문제 제보 자료 만들기 버튼",
     guide: "오류 제보와 문의는 아래 이메일로 보내 주세요. 앱 오른쪽 위 점 세 개 메뉴의 [진단]에서 [문제 제보 자료 만들기]를 누르면 다운로드 폴더에 zip 파일이 만들어집니다. 이 파일을 첨부하고, 어떤 상황에서 안 됐는지 한두 줄로 적어 주세요.",
     address: "lepogw0113@gmail.com",
     copy: "복사",
@@ -357,16 +357,16 @@ const CONTENT = {
 /* ===== 아래는 화면을 만드는 코드 ===== */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>';
-const fig = (x, caption, ar) => {
+const fig = (x, caption, ar, alt) => {
   const st = ar ? ` style="flex:${ar} 1 0"` : "";
   const cap = caption ? `<figcaption>${esc(caption)}</figcaption>` : "";
   return /^\{\{/.test(x)
     ? `<figure${st}><div class="shot">${esc(x)}</div>${cap}</figure>`
-    : `<figure${st}><div class="shot has-img"><img src="${esc(x)}" alt="${esc(caption || "앱 화면")}" loading="lazy"></div>${cap}</figure>`;
+    : `<figure${st}><div class="shot has-img"><img src="${esc(x)}" alt="${esc(alt || caption || "앱 화면")}" loading="lazy"></div>${cap}</figure>`;
 };
-const shot = (x, caption) => !x ? "" : Array.isArray(x)
+const shot = (x, caption, alt) => !x ? "" : Array.isArray(x)
   ? `<div class="shots">${x.map(i => fig(i.src, i.caption, i.ar)).join("")}</div>`
-  : fig(x, caption);
+  : fig(x, caption, undefined, alt);
 const h2 = (id, text) => `<h2 id="h-${id}">${esc(text)}</h2>`;
 const stepHead = (num, title) => `<div class="step-head"><span class="num">${num}</span><h3>${esc(title)}</h3></div>`;
 
@@ -400,7 +400,7 @@ const RENDER = {
     `<li class="step${s.wide ? " has-wide" : ""}${Array.isArray(s.shot) ? " has-multi" : ""}">${stepHead(s.label || String(i + 1).padStart(2, "0"), s.title)}<p class="muted">${esc(s.body)}</p>${shot(s.shot, s.caption)}${s.wide ? `<div class="shots wide">${s.wide.map(w => fig(w.src, w.caption)).join("")}</div>` : ""}</li>`).join("") + `</ol>`,
   faq: c => h2("faq", c.title) + c.items.map((f, i) =>
     `<div class="card faq-item"><h3 style="font-size:var(--fs-m)"><button type="button" class="faq-q" id="q${i}" aria-expanded="false" aria-controls="a${i}"><span>${esc(f.q)}</span></button></h3><div class="faq-a" id="a${i}" role="region" aria-labelledby="q${i}" hidden>${esc(f.a)}</div></div>`).join(""),
-  contact: c => h2("contact", c.title) + `<div class="card"><div class="contact-body">${shot(c.shot, c.caption)}<p>${esc(c.guide)}</p></div>
+  contact: c => h2("contact", c.title) + `<div class="card"><div class="contact-body">${shot(c.shot, c.caption, c.alt)}<p>${esc(c.guide)}</p></div>
     <div class="address"><code id="addr">${esc(c.address)}</code><button type="button" class="btn" id="copy">${esc(c.copy)}</button></div></div>`,
   rights: c => `<div class="rights small muted"><p>${esc(c.body)}</p></div>`,
 };
